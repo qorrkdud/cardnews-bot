@@ -12,6 +12,25 @@ function Write-Log($msg) {
     Add-Content -LiteralPath $log -Value "[$now] $msg" -Encoding UTF8
 }
 
+# 다른 곳에 있는 작업물을 이 폴더로 복사해 와서 함께 올립니다 (원본은 건드리지 않음)
+#   스킬 파일:      C:\Users\Admin\.claude\skills\*  → skills\
+#   캐러셀 작업 폴더: 바탕 화면\○○ 캐러셀           → carousels\○○ 캐러셀\
+$desktop = Split-Path $PSScriptRoot -Parent
+$syncs = @(
+    # skills\README.md 는 이 저장소에서 직접 쓴 안내문이라 지우지 않도록 빼 둡니다
+    @{ From = Join-Path $env:USERPROFILE ".claude\skills"; To = Join-Path $PSScriptRoot "skills"; Keep = @("README.md") }
+)
+Get-ChildItem -LiteralPath $desktop -Directory -Filter "* 캐러셀" | ForEach-Object {
+    $syncs += @{ From = $_.FullName; To = Join-Path $PSScriptRoot ("carousels\" + $_.Name); Keep = @() }
+}
+foreach ($s in $syncs) {
+    if (Test-Path -LiteralPath $s.From) {
+        $extra = @(); if ($s.Keep.Count -gt 0) { $extra = @("/XF") + $s.Keep }
+        robocopy $s.From $s.To /MIR /XD "_보관" @extra /NFL /NDL /NJH /NJS /NP | Out-Null
+        if ($LASTEXITCODE -ge 8) { Write-Log "복사 실패: $($s.From)" }
+    }
+}
+
 & $git add -A 2>$null
 & $git diff --cached --quiet
 if ($LASTEXITCODE -eq 0) {
