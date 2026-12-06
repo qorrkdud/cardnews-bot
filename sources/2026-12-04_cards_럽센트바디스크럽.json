@@ -1,0 +1,188 @@
+{
+ "source": {
+  "name": "코스모닝",
+  "title": "럽센트 ‘찰떡 바디 스크럽’",
+  "date": "2026.12.03",
+  "link": "https://www.cosmorning.com/news/article.html?no=54117"
+ },
+ "extra_sources": [
+  {
+   "name": "애경산업 공식 뉴스룸 보도자료",
+   "date": "2026.12.02"
+  }
+ ],
+ "photo": {
+  "file": "assets/products/2026-12-04_luvscent_flower_fit.jpg",
+  "credit": "애경산업 제공"
+ },
+ "story": "고민(겨울 바디 각질·당김) → 제형 원리(찰떡 → 거품) → 재료 → 결케어 vs 브라이트닝 → 정리",
+ "cards": [
+  {
+   "no": 1,
+   "layout": "cover",
+   "title": "겨울 바디 각질, 얼굴처럼 챙기기",
+   "body": "찰떡 바디 스크럽,\n레시피로 풀어볼게요",
+   "display_title": "겨울 바디 각질,\n[[얼굴처럼 챙기기]]",
+   "eyebrow": "BODY RECIPE",
+   "section": "바디 편",
+   "photo_tag": "LUVSCENT",
+   "tagline": "고민 · 제형 · 재료 · 고르기",
+   "cover_photo": "assets/products/2026-12-04_luvscent_cover_scene.png"
+  },
+  {
+   "no": 2,
+   "layout": "checklist",
+   "title": "이런 고민 있죠?",
+   "body": "몸도 얼굴처럼 성분을 따져 관리하는 걸 ‘스키니피케이션’이라고 부른대요.",
+   "display_title": "이런 [[고민]] 있죠?",
+   "label": "MY CONCERN",
+   "eyebrow": "STEP 0 · 고민 체크",
+   "items": [
+    "팔·다리에 하얀 각질이 일어나요",
+    "샤워하고 나면 몸이 당겨요",
+    "스크럽을 따로 쓰긴 번거로워요"
+   ],
+   "note_label": "알고 보니",
+   "preview": {
+    "label": "TODAY'S RECIPE",
+    "title": "럽센트 찰떡 바디 스크럽",
+    "desc": "다음 장에서 제형부터 볼게요 →",
+    "photo": "assets/products/2026-12-04_luvscent_flower_fit.jpg"
+   },
+   "image": "assets/cards/2026-12-04_02_concern.png"
+  },
+  {
+   "no": 3,
+   "layout": "flow",
+   "title": "찰떡 제형이 뭐예요?",
+   "body": "손에서 흘러내리지 않는 쫀쫀한 제형이 피부에 밀착해 각질을 정돈해요. 물을 더하면 거품이 돼서 씻기까지 한 번에 끝나요.",
+   "display_title": "찰떡 스크럽이\n[[거품으로]] 변해요",
+   "label": "HOW IT WORKS",
+   "tag": "조리 원리 · 제형",
+   "steps": [
+    {
+     "icon": "🍡",
+     "label": "쫀쫀한 찰떡 제형",
+     "en": "SCRUB"
+    },
+    {
+     "icon": "💧",
+     "label": "물을 더하면",
+     "en": "ADD WATER"
+    },
+    {
+     "icon": "🫧",
+     "label": "거품으로 세정",
+     "en": "FOAM"
+    }
+   ],
+   "src": "출처 · 애경산업 보도자료 (2026.12.02) · 코스모닝 (2026.12.03)",
+   "image": "assets/cards/2026-12-04_03_texture.png"
+  },
+  {
+   "no": 4,
+   "layout": "list",
+   "title": "재료는 이거예요",
+   "body": "용량 200mL (용기 표기) · 가격과 판매처는 직접 확인해 주세요.",
+   "display_title": "재료, [[쉽게 풀면]]",
+   "label": "INGREDIENTS",
+   "eyebrow": "해결 재료 · 어려운 이름 풀이",
+   "items": [
+    {
+     "name": "AHA = 각질 정돈",
+     "desc": "과일·우유 등에서 온 산 성분이에요"
+    },
+    {
+     "name": "LHA = 순한 각질 정돈",
+     "desc": "살리실산(BHA)에서 나온 성분이에요"
+    },
+    {
+     "name": "글리세린 = 보습",
+     "desc": "수분을 붙잡아 촉촉함을 지켜요 · 오일 3종도 함께"
+    },
+    {
+     "name": "생화 향",
+     "desc": "갓 꺾은 꽃처럼 느껴지게 만든 럽센트 향"
+    }
+   ],
+   "note_label": "참고",
+   "src": "출처 · 애경산업 보도자료 · 풀이: Vogue·Allure·First Derm",
+   "image": "assets/cards/2026-12-04_04_ingredients.png"
+  },
+  {
+   "no": 5,
+   "layout": "compare",
+   "title": "결케어 vs 브라이트닝",
+   "body": "피부 고민에 따라 둘 중 하나를 골라요.",
+   "display_title": "내 고민엔\n[[어떤 스크럽?]]",
+   "label": "PICK ONE",
+   "eyebrow": "공식 보도자료 기준",
+   "left": {
+    "tag": "🩷 결케어",
+    "photo": "assets/products/2026-12-04_luvscent_pink_fit.jpg",
+    "photo_bg": "#fce8ec",
+    "title": "거친 피부결\n매끈하게",
+    "desc": "오돌토돌한 팔·다리가 고민이라면"
+   },
+   "right": {
+    "tag": "💚 브라이트닝",
+    "photo": "assets/products/2026-12-04_luvscent_mint_fit.jpg",
+    "photo_bg": "#e2f4ee",
+    "title": "칙칙한 피부\n화사하게",
+    "desc": "나이아신아마이드(화사하게 돕는 성분) 추가"
+   },
+   "tip_label": "참고",
+   "tip": "두 제품 모두 AHA·LHA(각질 정돈)와 오일 3종·글리세린(보습)이 기본이에요.",
+   "src": "출처 · 애경산업 보도자료 (2026.12.02) · 코스모닝 (2026.12.03)"
+  },
+  {
+   "no": 6,
+   "layout": "recap",
+   "title": "바디 각질 레시피 정리",
+   "body": "출처: 애경산업 공식 뉴스룸, 「몸도 얼굴처럼...럽센트, ‘찰떡 바디 스크럽’ 출시」, 2026.12.02 / 코스모닝, 2026.12.03\n팔로우하면 뷰티 고민을 레시피처럼 쉽게 풀어 드려요",
+   "display_title": "바디 각질 →\n[[찰떡 스크럽]] 레시피",
+   "rows": [
+    [
+     "각질·당김",
+     "럽센트 찰떡 바디 스크럽"
+    ],
+    [
+     "제형",
+     "찰떡 스크럽 → 물 더하면 거품"
+    ],
+    [
+     "고르기",
+     "결케어 · 브라이트닝"
+    ],
+    [
+     "재료",
+     "AHA·LHA + 오일 + 글리세린"
+    ]
+   ],
+   "cta": "🔖 저장 · 팔로우하면 뷰티 고민을 레시피처럼 쉽게 풀어 드려요",
+   "caution": "※ 가격·판매처는 직접 확인 · 피부 반응은 사람마다 달라요"
+  }
+ ],
+ "caption": {
+  "hook": "겨울만 되면 팔·다리에 하얀 각질이 올라온다면, 몸도 얼굴처럼 챙겨 볼까요? 🫧",
+  "summary": [
+   "럽센트 '찰떡 바디 스크럽': 쫀쫀한 스크럽이 물을 만나면 거품이 돼서 각질 정돈과 세정을 한 번에",
+   "AHA·LHA로 각질 관리, 오일 3종과 글리세린으로 씻은 뒤에도 촉촉하게",
+   "거친 피부결은 '결케어', 칙칙함은 나이아신아마이드를 더한 '브라이트닝'",
+   "몸도 얼굴처럼 성분을 따져 관리하는 '스키니피케이션' 흐름에 맞춘 신상이에요"
+  ],
+  "cta": "샤워 전에 다시 보려면 저장하고, 바디 각질 고민 있는 친구에게 공유해 주세요 🔖",
+  "follow": "팔로우하면 뷰티 고민을 레시피처럼 쉽게 풀어 드려요",
+  "note": "가격과 판매처는 직접 확인해 주세요. 피부 반응은 사람마다 다를 수 있어요. 사진: 애경산업 제공",
+  "hashtags": [
+   "럽센트",
+   "바디스크럽",
+   "찰떡바디스크럽",
+   "바디케어",
+   "겨울각질",
+   "스키니피케이션",
+   "뷰티초보",
+   "바디루틴"
+  ]
+ }
+}

@@ -59,3 +59,8 @@
 2026-12-02	https://www.jangup.com/news/articleView.html?idxno=100671
 2026-12-02	https://www.jangup.com/news/articleView.html?idxno=100681
 2026-12-02	https://www.jangup.com/news/articleView.html?idxno=100682
+2026-12-04	https://www.cosmorning.com/news/article.html?no=54116
+2026-12-04	https://www.cosmorning.com/news/article.html?no=54117
+2026-12-04	https://www.jangup.com/news/articleView.html?idxno=100696
+2026-12-04	https://www.jangup.com/news/articleView.html?idxno=100700
+2026-12-04	https://www.jangup.com/news/articleView.html?idxno=100701
