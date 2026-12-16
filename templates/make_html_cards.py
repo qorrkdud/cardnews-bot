@@ -153,7 +153,7 @@ def list_(c, card, no):
     for k, it in enumerate(items, 1):
         bg = ' style="background:var(--peach2)"' if k == len(items) else ""
         thumb = c.item_photo(it.get("photo"))   # 항목별 제품 사진 (있으면 오른쪽에 작게)
-        cls = ("ingr th3 big" if card.get("big_thumbs") else "ingr th3") if thumb else "ingr"   # big_thumbs: 사진을 크게
+        cls = ("ingr th3 big tall" if card.get("tall_thumbs") else "ingr th3 big" if card.get("big_thumbs") else "ingr th3") if thumb else "ingr"   # tall_thumbs: 제품 전체가 보이게 세로로 길게   # big_thumbs: 사진을 크게
         th = f'<div class="pth" style="background-image:url({thumb})"></div>' if thumb else ""
         rows.append(f'<div class="{cls}"{bg}><span class="n">{k:02d}</span><div><b>{t(it.get("name"))}</b>'
                     f'<small>{t(it.get("desc"))}</small></div>{th}</div>')
@@ -178,7 +178,10 @@ def flow(c, card, no):
     for k, s in enumerate(card.get("steps", [])):
         if k:
             parts.append('<div class="ar">→</div>')
-        if s.get("icon") == "photo" and c.has_photo:
+        own = c.item_photo(s.get("photo"))      # 이모지 대신 그림·사진 (있으면 동그라미에 꽉 차게)
+        if own:
+            ic = f'<div class="ic" style="background:#fff url({own}) center/cover no-repeat"></div>'
+        elif s.get("icon") == "photo" and c.has_photo:
             ic = '<div class="ic ph"></div>'
         else:
             ic = f'<div class="ic">{html.escape(s.get("icon") if s.get("icon") != "photo" else "🧴")}</div>'
@@ -206,7 +209,7 @@ def compare(c, card, no):
         pic = c.item_photo(s.get("photo"))      # 이모지 대신 제품 사진 (있으면)
         if pic:
             used.append(pic)
-            vis = (f'<div style="width:100%;height:210px;border-radius:20px;border:2.5px solid var(--ink);'
+            vis = (f'<div style="width:100%;height:{card.get("photo_h", 210)}px;border-radius:20px;border:2.5px solid var(--ink);'
                    f'background:{s.get('photo_bg', '#fff')} url({pic}) center/contain no-repeat"></div>')
         else:
             vis = f'<span class="big">{html.escape(s.get("icon", ""))}</span>'
@@ -227,7 +230,11 @@ def compare(c, card, no):
 def steps(c, card, no):
     rows, photo_used = [], False
     for k, s in enumerate(card.get("steps", []), 1):
-        if s.get("icon") == "photo" and c.has_photo:
+        own = c.item_photo(s.get("photo"))      # 단계별 사진 (있으면 잘리지 않게 통째로)
+        if own:
+            ic, photo_used = (f'<div class="th" style="{"width:130px;height:180px;" if card.get("tall_thumbs") else ""}background:{s.get("photo_bg", "#fff")} url({own}) '
+                              f'center/contain no-repeat"></div>'), True
+        elif s.get("icon") == "photo" and c.has_photo:
             ic, photo_used = '<div class="th"></div>', True
         else:
             ic = f'<span class="e">{html.escape(s.get("icon", "") if s.get("icon") != "photo" else "🧴")}</span>'
