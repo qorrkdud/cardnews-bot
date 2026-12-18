@@ -64,8 +64,9 @@ class Ctx:
 
     def foot(self, card, no, photo_used, color=""):
         s = card.get("src") or self.src_short
-        if photo_used and self.credit:
-            s += f" · 사진 · {self.credit.split(' (')[0]}"
+        credit = card.get("photo_credit", self.credit)   # 카드마다 다른 사진을 썼으면 그 카드의 사진 출처
+        if photo_used and credit:
+            s += f" · 사진 · {credit.split(' (')[0]}"
         st = f' style="color:{color}"' if color else ""
         return f'<div class="foot"{st}><span class="src"{st}>{html.escape(s)}</span><span>{no:02d}</span></div>'
 
@@ -115,7 +116,7 @@ def cover_visual(c, card):
 def cover(c, card, no):
     title = t(card.get("display_title") or card["title"], "paper")
     return f'''<section class="card" style="background:var(--peach)">
-  <div class="top" style="border-color:#E5B9A3"><b>{SERIES}</b><span>{html.escape(card.get("section", "신상 편"))}</span></div>
+  <div class="top" style="border-color:#E5B9A3"><b>{html.escape(card.get("series", SERIES))}</b><span>{html.escape(card.get("section", "신상 편"))}</span></div>
   <div style="position:relative;margin-top:84px">
     <div class="eb" style="color:var(--ink)">{html.escape(card.get("eyebrow", "BEAUTY RECIPE"))}</div>
     <h1 style="margin-top:20px;line-height:1.24">{title}</h1>
@@ -231,23 +232,34 @@ def steps(c, card, no):
     rows, photo_used = [], False
     for k, s in enumerate(card.get("steps", []), 1):
         own = c.item_photo(s.get("photo"))      # 단계별 사진 (있으면 잘리지 않게 통째로)
-        if own:
+        if own and card.get("thumb_wh"):        # 그림 칸 크기를 직접 정할 때: 칸을 꽉 채움 (예: [124, 150])
+            tw, th_ = card["thumb_wh"]
+            ic, photo_used = (f'<div class="th" style="width:{tw}px;height:{th_}px;background:{s.get("photo_bg", "#fff")} url({own}) '
+                              f'center/cover no-repeat"></div>'), True
+        elif own:
             ic, photo_used = (f'<div class="th" style="{"width:130px;height:180px;" if card.get("tall_thumbs") else ""}background:{s.get("photo_bg", "#fff")} url({own}) '
                               f'center/contain no-repeat"></div>'), True
         elif s.get("icon") == "photo" and c.has_photo:
             ic, photo_used = '<div class="th"></div>', True
         else:
             ic = f'<span class="e">{html.escape(s.get("icon", "") if s.get("icon") != "photo" else "🧴")}</span>'
-        bg = ' style="background:var(--peach2)"' if k == len(card.get("steps", [])) else ""
+        big = bool(card.get("big_thumbs")) and own   # 그림을 크게: STEP 글자를 제목 위로 올리고 오른쪽 그림 칸을 넓힘
+        bg = "background:var(--peach2);" if k == len(card.get("steps", [])) else ""
         word = html.escape(card.get("step_word", "STEP"))
-        rows.append(f'<div class="routine"{bg}><span class="n">{word} {k}</span><div><b>{t(s.get("title"))}</b>'
-                    f'<small>{t(s.get("desc"))}</small></div>{ic}</div>')
+        if big:
+            rows.append(f'<div class="routine" style="{bg}grid-template-columns:1fr {card["thumb_wh"][0]}px;padding:18px 18px 18px 34px">'
+                        f'<div><span class="n" style="display:block;margin-bottom:6px">{word} {k}</span><b>{t(s.get("title"))}</b>'
+                        f'<small>{t(s.get("desc"))}</small></div>{ic}</div>')
+        else:
+            rows.append(f'<div class="routine" style="{bg}"><span class="n">{word} {k}</span><div><b>{t(s.get("title"))}</b>'
+                        f'<small>{t(s.get("desc"))}</small></div>{ic}</div>')
+    tight = bool(card.get("big_thumbs"))
     return f'''<section class="card">
   {c.top(card.get("label", "HOW TO USE"), no)}
-  <span class="stepbig" style="margin-top:60px">{html.escape(card.get("tag", ""))}</span>
-  <h2 style="margin-top:20px">{t(card.get("display_title") or card["title"])}</h2>
-  <div style="display:flex;flex-direction:column;gap:14px;margin-top:38px">{"".join(rows)}</div>
-  <div class="why" style="margin-top:30px;margin-bottom:20px;font-size:31px"><em>{html.escape(card.get("note_label", "NOTE"))}</em>{t(card.get("body"))}</div>
+  <span class="stepbig" style="margin-top:{26 if tight else 60}px">{html.escape(card.get("tag", ""))}</span>
+  <h2 style="margin-top:{14 if tight else 20}px">{t(card.get("display_title") or card["title"])}</h2>
+  <div style="display:flex;flex-direction:column;gap:{12 if tight else 14}px;margin-top:{24 if tight else 38}px">{"".join(rows)}</div>
+  <div class="why" style="margin-top:{18 if tight else 30}px;margin-bottom:{10 if tight else 20}px;font-size:{29 if tight else 31}px{";padding:22px 32px" if tight else ""}"><em>{html.escape(card.get("note_label", "NOTE"))}</em>{t(card.get("body"))}</div>
   {c.foot(card, no, photo_used)}
 </section>'''
 
@@ -280,11 +292,16 @@ def recap(c, card, no):
 
 
 def text(c, card, no):
+    own = c.item_photo(card.get("card_photo"))   # 설명에 맞는 사진 (있으면 제품 사진 대신, 가로로 넓게)
+    pic = (f'<div style="width:100%;height:{card.get("photo_h", 420)}px;margin-top:44px;border-radius:26px;border:2.5px solid var(--ink);'
+           f'background:#fff url({own}) center/cover no-repeat"></div>') if own else \
+        c.photo("width:360px;height:360px;margin-top:48px;align-self:center")
     return f'''<section class="card">
   {c.top(card.get("label", f"RECIPE NOTE {no - 1:02d}"), no)}
-  <h2 style="margin-top:90px">{t(card.get("display_title") or card["title"])}</h2>
+  {f'<span class="stepbig" style="margin-top:80px">{html.escape(card["tag"])}</span>' if card.get("tag") else ""}
+  <h2 style="margin-top:{20 if card.get("tag") else 90}px">{t(card.get("display_title") or card["title"])}</h2>
   <div class="rc" style="margin-top:48px;font-size:38px;line-height:1.6">{t(card.get("body"))}</div>
-  {c.photo("width:360px;height:360px;margin-top:48px;align-self:center")}
+  {pic}
   {c.foot(card, no, c.has_photo)}
 </section>'''
 
