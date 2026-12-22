@@ -74,5 +74,11 @@
 2026-12-17	https://www.cosmorning.com/news/article.html?no=54190
 2026-12-17	https://www.cosmorning.com/news/article.html?no=54192
 2026-12-17	https://www.jangup.com/news/articleView.html?idxno=100810
-2026-12-17	https://www.vogue.com/article/lightweight-foundations
 2026-12-17	https://www.jangup.com/news/articleView.html?idxno=100820
+2026-12-17	https://www.vogue.com/article/lightweight-foundations
+2026-12-21	http://www.cosinkorea.com/news/article.html?no=58967
+2026-12-21	https://www.cosmorning.com/news/article.html?no=54219
+2026-12-21	https://www.jangup.com/news/articleView.html?idxno=100857
+2026-12-21	https://www.jangup.com/news/articleView.html?idxno=100861
+2026-12-21	https://www.jangup.com/news/articleView.html?idxno=100862
+2026-12-21	https://www.jangup.com/news/articleView.html?idxno=100837

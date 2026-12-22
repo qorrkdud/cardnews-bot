@@ -1,0 +1,15 @@
+{
+  "handle": "@weekly.beauty.recipe",
+  "series": "SCENE SAMPLE",
+  "scenes": [
+    { "type": "cover", "duration": 2.5, "eyebrow": "ROUTINE RECIPE", "title": "표지 제목은\n[[두 줄]]까지", "sub": "사진 없이도 쓸 수 있어요" },
+    { "type": "checks", "duration": 3.4, "eyebrow": "STEP 0 · 고민 체크", "title": "이런 [[고민]] 있죠?", "items": ["항목은 3개까지", "한 줄에 14자 안팎", "순서대로 체크돼요"] },
+    { "type": "list", "duration": 3.4, "eyebrow": "INGREDIENTS", "title": "[[재료]]부터 볼까요?", "items": [ { "name": "재료 이름", "desc": "쉬운 말로 한 줄 설명" }, { "name": "재료 이름", "desc": "사진을 넣고 싶으면 photo 칸" } ], "src": "출처 · 매체명 (날짜)" },
+    { "type": "step", "duration": 2.4, "n": "1", "title": "순서 하나에\n장면 하나", "desc": "사진이 있으면 더 좋아요" },
+    { "type": "compare", "duration": 3.2, "eyebrow": "PICK ONE", "title": "어떤 걸 [[고를까요?]]", "items": [ { "name": "왼쪽", "desc": "이런 날에 골라요" }, { "name": "오른쪽", "desc": "이런 날에 골라요" } ] },
+    { "type": "big", "duration": 2.6, "eyebrow": "예시 숫자", "title": "숫자가 [[올라가요]]", "value": "1,234개", "desc": "확인한 숫자만 써요", "src": "출처 · 매체명 (날짜)" },
+    { "type": "note", "duration": 3, "eyebrow": "전공자 노트", "title": "[[꼭]] 짚을 한 가지", "text": "주의할 점이나 팁을 한두 문장으로 써요." },
+    { "type": "recap", "duration": 3.2, "eyebrow": "RECIPE NOTE", "title": "한 장 [[정리]]", "rows": [["고민", "어떤 고민인지"], ["재료", "무엇을 쓰는지"], ["순서", "하나 → 둘 → 셋"]] },
+    { "type": "save", "duration": 2.5, "sub": "자세한 순서는 카드뉴스에서 봐요" }
+  ]
+}

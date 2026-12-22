@@ -1,0 +1,88 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
+:root{--cream:#FFF8EF;--paper:#FFFDF9;--ink:#3B2A24;--soft:#8A766C;--line:#EADBCF;--peach:#F8D3C0;--peach2:#FBE6DA;--deep:#C9735A;--butter:#FFEBB0;
+--mono:'Courier Prime',Consolas,'Noto Sans KR','Malgun Gothic',monospace;--sans:'Noto Sans KR','Malgun Gothic',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1920px;overflow:hidden;background:var(--cream);color:var(--ink);font-family:var(--sans);word-break:keep-all;position:relative}
+/* 인스타 버튼·글자가 덮는 위 220px, 아래 330px은 비워 둔다 */
+.top{position:absolute;left:84px;right:84px;top:220px;display:flex;justify-content:space-between;font:700 30px var(--mono);color:var(--soft);z-index:5}
+.top b{color:var(--ink)}
+.rule{position:absolute;left:84px;right:84px;top:282px;border-top:3px dashed var(--line);z-index:5}
+.rule i{position:absolute;left:0;top:-3px;width:100%;border-top:3px dashed var(--deep)}
+.scene{position:absolute;left:84px;right:84px;top:330px;height:1250px;display:none;flex-direction:column;justify-content:center;gap:44px}
+.eb{font:700 36px var(--mono);color:var(--deep);letter-spacing:.04em}
+h1{font-size:118px;line-height:1.16;font-weight:900;letter-spacing:-.035em}
+h2{font-size:100px;line-height:1.2;font-weight:900;letter-spacing:-.03em}
+.hl{background:linear-gradient(var(--peach),var(--peach)) 0 86%/0% 34% no-repeat}
+.sub{font-size:46px;line-height:1.5;color:var(--soft);font-weight:500}
+.photo{border:4px solid var(--ink);border-radius:36px;background:#fff center/cover no-repeat;width:100%}
+.src{font-size:28px;color:var(--soft);line-height:1.45}
+.card{background:var(--paper);border:3.5px solid var(--ink);border-radius:32px;padding:36px 42px}
+.chk{display:grid;grid-template-columns:84px 1fr;gap:30px;align-items:center;font-size:54px;line-height:1.35;font-weight:700}
+.bx{width:80px;height:80px;border:4px solid var(--ink);border-radius:20px;background:var(--paper)}
+.bx svg{width:100%;height:100%;display:block}
+.it{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center}
+.it b{font-size:58px;font-weight:900;display:block;line-height:1.25}
+.it small{font-size:42px;color:var(--soft);line-height:1.4;display:block;margin-top:8px}
+.it .ph{width:170px;height:170px;border:3px solid var(--ink);border-radius:24px;background:#fff center/cover no-repeat}
+.st{display:flex;align-items:center;gap:36px}
+.st .n{font:700 170px/1 var(--mono);color:var(--deep)}
+.st b{font-size:86px;font-weight:900;line-height:1.2;letter-spacing:-.03em}
+.note{background:var(--peach2);border:4px dashed var(--deep);border-radius:32px;padding:52px 54px;font-size:58px;line-height:1.55;font-weight:500}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.vs .card{padding:48px 36px;display:flex;flex-direction:column;gap:22px;min-height:460px}
+.vs b{font-size:56px;font-weight:900;line-height:1.25}.vs p{font-size:40px;line-height:1.5;color:var(--soft)}
+.big{font:700 250px/1 var(--mono);color:var(--deep);letter-spacing:-.05em}
+.row{display:grid;grid-template-columns:170px 1fr;gap:24px;font-size:46px;line-height:1.4;font-weight:700;padding:30px 0;border-bottom:3px dashed var(--line)}
+.row:last-child{border:0}.row i{font-style:normal;color:var(--deep)}
+.save{background:var(--ink);color:var(--cream);border-radius:44px;padding:84px 70px;display:flex;flex-direction:column;gap:44px}
+.save .eb{color:var(--butter)}.save h2{font-size:104px}.save .hl{background-image:linear-gradient(#6E5042,#6E5042)}
+.save .sub{color:#E7D6C8}
+</style></head><body><script>
+const D=window.DATA,FPS=D.fps||30;
+if(D.theme)for(const k in D.theme)document.documentElement.style.setProperty('--'+k,D.theme[k]);
+const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const rich=s=>esc(s).replace(/\[\[(.+?)\]\]/g,'<span class="hl">$1</span>').replace(/\n/g,'<br>');
+const bg=p=>p?`background-image:url('${esc(p).replace(/'/g,'%27')}')`:'';
+// a(내용, 시작 초, 움직임): 모든 움직임은 render(t)가 계산하므로 몇 번 만들어도 같은 결과가 나온다
+const a=(d,fx,cls,html,style='')=>`<div class="a ${cls}" data-d="${d}" data-fx="${fx}" style="${style}">${html}</div>`;
+const B={
+ cover:s=>a(0,'up','eb',esc(s.eyebrow))+a(.12,'up','',`<h1>${rich(s.title)}</h1>`)+(s.photo?a(.3,'pop','photo','',`height:680px;${bg(s.photo)}`):'')+(s.sub?a(.55,'up','sub',rich(s.sub)):''),
+ checks:s=>head(s)+s.items.map((x,i)=>a(.35+i*.55,'left','card chk',`<div class="bx"><svg viewBox="0 0 80 80"><path data-d="${.75+i*.55}" d="M20 42 L35 57 L62 24" fill="none" stroke="#C9735A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1"/></svg></div><div>${rich(x)}</div>`)).join(''),
+ list:s=>head(s)+s.items.map((x,i)=>a(.35+i*.45,'up','card it',`<div><b>${rich(x.name)}</b><small>${rich(x.desc)}</small></div>${x.photo?`<div class="ph" style="${bg(x.photo)}"></div>`:''}`)).join(''),
+ step:s=>(s.photo?a(0,'pop','photo','',`height:620px;${bg(s.photo)}`):'')+a(.15,'left','st',`<span class="n">${esc(s.n)}</span><b>${rich(s.title)}</b>`)+(s.desc?a(.4,'up','sub',rich(s.desc),'font-size:54px;color:var(--ink)'):''),
+ note:s=>head(s)+(s.photo?a(.2,'pop','photo','',`height:420px;${bg(s.photo)}`):'')+a(.35,'up','note',rich(s.text)),
+ compare:s=>head(s)+`<div class="vs">${s.items.map((x,i)=>a(.35+i*.4,i?'right':'left','card',`<b>${rich(x.name)}</b><p>${rich(x.desc)}</p>`)).join('')}</div>`,
+ big:s=>head(s)+a(.2,'up','big',`<span data-count="${esc(s.value)}">${esc(s.value)}</span>`)+(s.desc?a(.6,'up','sub',rich(s.desc),'font-size:50px;color:var(--ink)'):''),
+ recap:s=>head(s)+a(.25,'up','card',s.rows.map(r=>`<div class="row"><i>${esc(r[0])}</i><span>${rich(r[1])}</span></div>`).join('')),
+ save:s=>a(0,'pop','save',`<div class="eb">${esc(s.eyebrow||'SAVE THIS RECIPE')}</div><h2>${rich(s.title||'저장해두고\n[[쇼핑 전에]]\n꺼내 보세요')}</h2>${s.sub?`<div class="sub">${rich(s.sub)}</div>`:''}`),
+};
+const head=s=>(s.eyebrow?a(0,'up','eb',esc(s.eyebrow)):'')+(s.title?a(.08,'up','',`<h2>${rich(s.title)}</h2>`):'');
+document.body.insertAdjacentHTML('beforeend',`<div class="top"><b>${esc(D.handle)}</b><span>${esc(D.series)}</span></div><div class="rule"><i></i></div>`);
+let T=0;const S=D.scenes.map((s,i)=>{
+ if(!B[s.type])throw Error(`장면 ${i+1}: 없는 type "${s.type}"`);
+ const el=document.createElement('div');el.className='scene';el.innerHTML=B[s.type](s)+(s.src?a(.5,'fade','src',rich(s.src)):'');document.body.append(el);
+ const o={el,start:T,len:s.duration||3,as:[...el.querySelectorAll('.a')],hl:[...el.querySelectorAll('.hl')],ck:[...el.querySelectorAll('path[data-d]')],ct:[...el.querySelectorAll('[data-count]')]};T+=o.len;return o});
+const cl=x=>Math.max(0,Math.min(1,x)),out=x=>1-Math.pow(1-cl(x),3),back=x=>{x=cl(x);const c=1.4;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+window.TOTAL=T;window.SCENES=S.map(s=>[s.start,s.len]);
+const bar=document.querySelector('.rule i');let last='';
+// 화면이 바로 앞과 똑같으면 true를 돌려준다 (render.py가 그 프레임을 다시 찍지 않는다)
+window.render=t=>{
+ const n=Math.max(0,S.findLastIndex(s=>t>=s.start-1e-6)),pr=(n+out((t-S[n].start)/.5))/S.length;
+ bar.style.clipPath=`inset(-2px ${(100-100*pr).toFixed(3)}% -2px 0)`;
+ S.forEach((s,i)=>{const l=t-s.start,on=l>=0&&(l<s.len||(i==S.length-1));s.el.style.display=on?'flex':'none';if(!on)return;
+  const ex=i==S.length-1?0:cl((l-(s.len-.22))/.22);s.el.style.opacity=1-ex;s.el.style.transform=`translateY(${-50*ex*ex}px)`;
+  s.as.forEach(e=>{const p=(l-e.dataset.d)/.5,f=e.dataset.fx,k=out(p),r=1-k;e.style.opacity=cl(p*2);
+   e.style.transform=f=='up'?`translateY(${60*r}px)`:f=='left'?`translateX(${-80*r}px)`:f=='right'?`translateX(${80*r}px)`:f=='pop'?`scale(${.86+.14*back(p)})`:''});
+  s.hl.forEach((e,j)=>e.style.backgroundSize=`${100*out((l-.45-j*.25)/.5)}% 34%`);
+  s.ck.forEach(e=>{const k=out((l-e.dataset.d)/.3);e.style.strokeDashoffset=1-k;e.style.opacity=k>0?1:0});
+  s.ct.forEach(e=>{const m=e.dataset.count.match(/^(\D*)([\d,]+)(\.\d+)?(.*)$/s);if(!m)return;const dec=(m[3]||'').length-1,v=parseFloat(m[2].replace(/,/g,'')+(m[3]||''))*out((l-.2)/.9);e.textContent=m[1]+(dec>0?v.toFixed(dec):Math.round(v).toLocaleString('en'))+m[4]})
+ });
+ const now=bar.style.clipPath+S.filter(s=>s.el.style.display=='flex').map(s=>s.el.outerHTML).join(''),same=now===last;last=now;return same};
+// 글자가 칸을 넘치거나 사진을 못 읽으면 알려 준다
+window.check=async()=>{const w=[];
+ for(const [i,s] of S.entries()){render(s.start+s.len-.3);const kids=[...s.el.children],h=kids.reduce((n,k)=>n+k.offsetHeight,0)+44*(kids.length-1);
+  if(h>1250)w.push(`장면 ${i+1}: 내용이 ${h-1250}px 넘쳐요. 글이나 항목을 줄여 주세요.`);
+  if([...s.el.querySelectorAll('*')].some(e=>e.scrollWidth>e.clientWidth+4&&e.clientWidth>0&&getComputedStyle(e).display!='inline'))w.push(`장면 ${i+1}: 옆으로 넘치는 글자가 있어요.`)}
+ for(const s of new Set([...document.querySelectorAll('.photo,.ph')].map(e=>(e.style.backgroundImage.match(/url\("(.+)"\)/)||[])[1]).filter(Boolean))){const m=new Image();m.src=s;try{await m.decode()}catch{w.push('사진을 열 수 없어요: '+decodeURI(s))}}
+ await document.fonts.ready;render(0);return w};
+</script></body></html>
