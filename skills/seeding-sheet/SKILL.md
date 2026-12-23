@@ -40,6 +40,8 @@ powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\.claude\skills\seedin
   -Sample   # 예시 계정·상태를 채울 때만
 ```
 
+- 선택: `-Coupons "코드;코드;코드"`(티어 순서) → 쿠폰 코드·쿠폰 주문 칸과 '그룹별 요약' 탭(업로드율·평균 저장·공유율·쿠폰 주문 자동 계산)이 생긴다. `-FollowerMin 10000 -FollowerMax 100000`으로 예시 팔로워 범위를 바꾼다.
+
 - 바탕화면 경로는 `[Environment]::GetFolderPath('Desktop')`로 구한다 (OneDrive 바탕 화면일 수 있음).
 - 티어 구분은 `;`, 한 티어 안의 칸 구분은 `|`.
 - 실행 시간 30초~1분. 같은 이름 파일이 있으면 덮어쓴다 (덮어쓰기 전에 사용자에게 확인).

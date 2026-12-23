@@ -1,0 +1,12 @@
+{
+  "brand": "텐스",
+  "product": "데이프루프 컨실러",
+  "channels": {
+    "공식몰": {
+      "url": "https://tense.co.kr/product/detail.html?product_no=128",
+      "crema": {"host": "review8.cre.ma", "mall": "tense.co.kr", "product_code": "128", "widget_id": 27}
+    },
+    "무신사": {"goods_no": "4026036"},
+    "올리브영": {"url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001004726", "browser": true}
+  }
+}
