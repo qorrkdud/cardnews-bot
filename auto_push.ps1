@@ -12,6 +12,10 @@ function Write-Log($msg) {
     Add-Content -LiteralPath $log -Value "[$now] $msg" -Encoding UTF8
 }
 
+# GitHub 프로필(qorrkdud/qorrkdud)의 Now 칸을 게시 완료된 최신 카드뉴스·X 첨삭 이미지로 바꿉니다
+# (update_now.ps1, 실패해도 아래 업로드는 계속합니다)
+try { & (Join-Path $PSScriptRoot "update_now.ps1") | Out-Null } catch { Write-Log "Now 칸 갱신 실패: $_" }
+
 # 다른 곳에 있는 작업물을 이 폴더로 복사해 와서 함께 올립니다 (원본은 건드리지 않음)
 #   스킬 파일:      C:\Users\Admin\.claude\skills\<스킬>  → skills\<스킬>\
 #                  아래 $projectSkills 에 적은 프로젝트 스킬도 → skills\<스킬>\

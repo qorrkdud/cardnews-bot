@@ -133,7 +133,9 @@ def checklist(c, card, no):
     prev = ""
     if pv:
         prev = f'''<div class="rc" style="margin-top:26px;margin-bottom:22px;display:flex;gap:30px;align-items:center;background:var(--peach2);padding:22px 36px">
-    {(f'<div style="flex:none;width:250px;height:196px;background:url({c.item_photo(pv.get("photo"))}) center/contain no-repeat"></div>'
+    {(f'<div class="photo" style="flex:none;width:{pv.get("box", 250)}px;height:{pv.get("box", 250)}px;background:#fff url({c.item_photo(pv.get("photo"))}) {pv.get("pos", "center")}/cover no-repeat"></div>'
+      if pv.get("photo") and pv.get("box") and c.item_photo(pv.get("photo")) else
+      f'<div style="flex:none;width:250px;height:196px;background:url({c.item_photo(pv.get("photo"))}) center/contain no-repeat"></div>'
       if pv.get("photo") and c.item_photo(pv.get("photo")) else c.photo("flex:none;width:170px;height:170px;border-radius:24px"))}
     <div><span style="font-family:var(--mono);font-size:24px;font-weight:700;color:var(--deep)">{html.escape(pv.get("label", "TODAY'S RECIPE"))}</span><b style="display:block;font-size:40px;font-weight:900;margin-top:6px">{t(pv.get("title"))}</b><p style="font-size:28px;color:var(--soft);margin-top:4px">{t(pv.get("desc"))}</p></div>
   </div>'''
@@ -146,6 +148,17 @@ def checklist(c, card, no):
   {prev}
   {c.foot(card, no, bool(pv) and c.has_photo)}
 </section>'''
+
+
+def side_photo(c, card, n):
+    """list 카드 오른쪽 위 사진을 이 카드만의 사진으로 (side_photo, side_tag)"""
+    own = c.item_photo(card.get("side_photo"))
+    if not own:
+        return ""
+    s = card.get("side_size", 260 if n > 3 else 300)
+    tag = card.get("side_tag", "PHOTO")
+    return (f'<div class="photo" style="flex:none;width:{s}px;height:{s}px;background:#fff url({own}) center/cover no-repeat">'
+            f'<i>{html.escape(tag)}</i></div>')
 
 
 def list_(c, card, no):
@@ -166,11 +179,11 @@ def list_(c, card, no):
       <h2 style="margin-top:14px">{t(card.get("display_title") or card["title"])}</h2>
       {f'<p style="font-size:30px;color:var(--soft);margin-top:20px;line-height:1.4;font-weight:600">{t(card.get("subtitle"))}</p>' if card.get("subtitle") else ""}
     </div>
-    {"" if (card.get("no_photo") or any("pth" in r for r in rows)) else c.photo(f"flex:none;width:{240 if len(items) > 3 else 300}px;height:{240 if len(items) > 3 else 300}px", "PHOTO")}
+    {side_photo(c, card, len(items)) if card.get("side_photo") else "" if (card.get("no_photo") or any("pth" in r for r in rows)) else c.photo(f"flex:none;width:{240 if len(items) > 3 else 300}px;height:{240 if len(items) > 3 else 300}px", "PHOTO")}
   </div>
   <div style="display:flex;flex-direction:column;gap:12px;margin-top:{24 if len(items) > 3 else 34}px">{"".join(rows)}</div>
   <div class="why" style="margin-top:24px;margin-bottom:24px;font-size:32px"><em>{html.escape(card.get("note_label", "BRAND SAYS"))}</em>{t(card.get("body"))}</div>
-  {c.foot(card, no, (c.has_photo and not card.get("no_photo")) or any("pth" in r for r in rows))}
+  {c.foot(card, no, (c.has_photo and not card.get("no_photo")) or bool(card.get("side_photo")) or any("pth" in r for r in rows))}
 </section>'''
 
 
