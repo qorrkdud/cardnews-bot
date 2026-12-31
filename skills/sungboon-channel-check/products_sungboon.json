@@ -1,0 +1,31 @@
+{
+  "brand": "성분에디터",
+  "product": "그린토마토 포어 리프팅 라인",
+  "channels": {
+    "다이소몰": {
+      "pd_no": "1060481",
+      "name": "그린토마토 포어 리프팅 세럼 플레인 30ml",
+      "url": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1060481",
+      "low_stock": 50
+    },
+    "올리브영": {
+      "name": "그린토마토 NMN 포어 리프팅 앰플 40ml",
+      "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000229522",
+      "browser": true
+    },
+    "공식몰": {
+      "name": "그린토마토 NMN 포어 리프팅 앰플",
+      "url": "https://sungboon.com/product/detail.html?product_no=1772",
+      "review_browser": true
+    }
+  },
+  "persona": {
+    "baseline": "2026-12-30 직접 읽음 · 올리브영 94 + 다이소 80 = 174개 · ① 15/80(다이소) · ② 31/174 · ③ 21/174",
+    "rules": {
+      "① 다이소에서 먼저": "유튜브|유투브|인스타|SNS|sns|추천템|추천 ?받|추천해 ?줘|추천해서|추천하길래|후기가 좋|후기 좋|리뷰가 좋|리뷰 좋|평이 좋|평 좋|유명|인기|먼저",
+      "② 효과 확인 중": "모르겠|아직|꾸준히|기분 ?탓|드라마틱|더 써 ?봐야|더 사용해|지켜",
+      "③ 화장 전": "화장|메이크업|프라이머|밀림|밀리"
+    },
+    "olive_link": "올리브영|올영|공홈|공식몰|본품"
+  }
+}
